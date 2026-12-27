@@ -29,8 +29,8 @@
 
 const RECORDS = [
   {
-    name: `Something’s Gotta Give`,
-    audio: 'audio/Lovesong (2010 Remaster).mp3',
+    name: `Corkboard`,
+    audio: 'audio/LSanchez_SongwritingProject3_FINAL.wav',
     gridStart: '0:00',
     image: 'images/something-gotta-give.jpeg',
     color: '#3f74c9',
@@ -45,7 +45,7 @@ const RECORDS = [
 
   {
     name: `Sand Francisco`,
-    audio: 'audio/Lovesong (2010 Remaster).mp3',
+    audio: 'audio/LSanchez_SongwritingProject3_FINAL.wav',
     gridStart: '0:00',
     image: 'images/sand-francisco.svg',
     color: '#d9a441',
@@ -60,7 +60,7 @@ const RECORDS = [
 
   {
     name: `I Miss Summer`,
-    audio: 'audio/Lovesong (2010 Remaster).mp3',
+    audio: 'audio/LSanchez_SongwritingProject3_FINAL.wav',
     gridStart: '0:00',
     image: 'images/i-miss-summer.svg',
     color: '#e2603f',
@@ -75,7 +75,7 @@ const RECORDS = [
 
   {
     name: `Fuss`,
-    audio: 'audio/Lovesong (2010 Remaster).mp3',
+    audio: 'audio/LSanchez_SongwritingProject3_FINAL.wav',
     gridStart: '0:00',
     image: 'images/fuss.svg',
     color: '#3f9a6b',
@@ -90,7 +90,7 @@ const RECORDS = [
 
   {
     name: `Untitled 01`,
-    audio: 'audio/Lovesong (2010 Remaster).mp3',
+    audio: 'audio/LSanchez_SongwritingProject3_FINAL.wav',
     gridStart: '0:00',
     image: 'images/untitled-01.svg',
     color: '#8a5cc2',
