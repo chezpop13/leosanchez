@@ -29,8 +29,8 @@
 
 const RECORDS = [
   {
-    name: `Something’s Gotta Give`,
-    audio: 'audio/Lovesong (2010 Remaster).mp3',
+    name: `Song1final`,
+    audio: 'audio/songwritingproject1_LSanchez_FinalDraft_.mp3',
     gridStart: '0:00',
     image: 'images/something-gotta-give.jpeg',
     color: '#3f74c9',
