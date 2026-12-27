@@ -1,0 +1,811 @@
+/* ==========================================================================
+   Leo Sanchez portfolio: record player
+   ========================================================================== */
+
+/* ---------- Fonts ---------- */
+
+/* Hosted here because the Google Fonts version leaves out the stylistic sets. */
+@font-face {
+  font-family: "Hubot Sans";
+  src: url("fonts/HubotSans-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Hubot Sans";
+  src: url("fonts/HubotSans-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Hubot Sans";
+  src: url("fonts/HubotSans-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Hubot Sans";
+  src: url("fonts/HubotSans-Black.woff2") format("woff2");
+  font-weight: 900;
+  font-display: swap;
+}
+
+/* ---------- Base ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:root {
+  --bg: #0a0a0a;
+  --fg: #ffffff;
+  --dim: #5c5c5c;
+  --muted: #8a8a8a;
+  --label: #3f74c9;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "Hubot Sans", system-ui, sans-serif;
+  font-feature-settings: "ss02"; /* lowercase l with a curled tail */
+  font-size: 18px;
+  line-height: 1.2;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+
+h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+p {
+  margin: 0;
+}
+
+dl {
+  margin-top:12px;
+}
+
+dt,
+dd {
+  margin: 0;
+}
+
+ol,
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+a {
+  color: inherit;
+}
+/* 
+strong{
+  text-transform: uppercase;
+} */
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Header ---------- */
+
+header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  padding: 14px 20px 0;
+  pointer-events: none; /* the record behind it can be clicked */
+}
+
+header div, nav{
+  width: 25%;
+}
+
+
+nav{
+  align-items: right;
+  justify-content: right;
+}
+
+
+header sub{
+  text-align: center;
+  width: 25%;
+}
+
+header > *,
+.controls > * {
+  pointer-events: auto;
+}
+
+nav {
+  display: flex;
+  gap: 8px;
+}
+
+nav a,
+nav button {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+/* Brackets on hover. They sit outside the text, so nothing moves when they appear.
+   The empty text after the slash keeps screen readers from announcing them. */
+nav a,
+nav button {
+  position: relative;
+}
+
+nav a::before,
+nav button::before,
+nav a::after,
+nav button::after {
+  position: absolute;
+  top: 0;
+  opacity: 0;
+}
+
+nav a::before,
+nav button::before {
+  content: "[";
+  content: "[" / "";
+  right: 100%;
+}
+
+nav a::after,
+nav button::after {
+  content: "]";
+  content: "]" / "";
+  left: 100%;
+}
+
+nav :is(a, button):is(:hover, :focus-visible)::before,
+nav :is(a, button):is(:hover, :focus-visible)::after {
+  opacity: 1;
+}
+
+/* ---------- Layout ---------- */
+
+main {
+  position: relative;
+  height: 100vh;
+}
+
+.view {
+  position: absolute;
+  inset: 0;
+}
+
+/* ---------- Track list (left) ---------- */
+
+.track-list-wrap {
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+}
+
+.track-list button {
+  display: block;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: var(--dim);
+  text-align: left;
+  font-size: 14.5px;
+  cursor: pointer;
+}
+
+.track-list button:hover,
+.track-list button:focus-visible {
+  color: #999999;
+}
+
+.track-list button.is-active {
+  color: var(--fg);
+}
+
+/* Brackets around the active song. The empty text after the slash keeps screen
+   readers from announcing them; older browsers use the first line. */
+.track-list button.is-active::before {
+  content: "[";
+  content: "[" / "";
+}
+
+.track-list button.is-active::after {
+  content: "]";
+  content: "]" / "";
+}
+
+/* ---------- Turntable (center) ---------- */
+
+.turntable {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  overflow: hidden; /* records slide out of view here */
+  pointer-events: none; /* let the side panels stay clickable */
+}
+
+.nudge {
+  position: relative;
+  z-index: 1; /* stay above the sliding records */
+  pointer-events: auto;
+  padding: 8px 16px;
+  border: 0;
+  background: none;
+  color: var(--fg);
+  line-height: 0;
+  cursor: pointer;
+}
+
+.nudge:hover,
+.nudge:focus-visible {
+  opacity: 0.7;
+}
+
+/* The character points left, so it is turned to point up or down. */
+.nudge span {
+  display: block;
+  font-family: Arial, sans-serif; /* keeps the chevrons centered whatever the site font is */
+  width: 48px;
+  height: 24px;
+  font-size: 72px;
+  line-height: 24px;
+  text-align: center;
+  transform: rotate(90deg);
+}
+
+#next-btn span {
+  transform: rotate(-90deg);
+}
+
+.record {
+  pointer-events: auto;
+  position: relative;
+  width: min(58vh, 62vw);
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* The current record and its neighbors, moved into place by script.js */
+.record .disc {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  isolation: isolate; /* the light blends with the record only, not the page */
+  box-shadow: 0 0 80px rgba(255, 255, 255, 0.06);
+  cursor: pointer;
+  will-change: transform;
+}
+
+.record .disc.is-current {
+  cursor: inherit;
+  touch-action: none; /* a finger scratches it instead of scrolling the page */
+}
+
+.record.is-scratching {
+  cursor: grabbing;
+}
+
+.record .platter,
+.record .light {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+
+.record .platter {
+  background: url("Record.svg") center / 100% 100% no-repeat;
+  will-change: transform;
+}
+
+.record .light {
+  background: url("Light.png") center / 100% 100% no-repeat;
+  mix-blend-mode: lighten;
+  pointer-events: none;
+}
+
+.record .label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 35%;
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--label-image, none) center / cover var(--label);
+}
+
+.record .spindle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 2.63%; /* matches the hole in Record.svg */
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--bg);
+}
+
+/* ---------- Progress counter (both views) ---------- */
+
+.time {
+  font-variant-numeric: tabular-nums; /* equal-width digits, so it does not jitter */
+  white-space: nowrap;
+  color: var(--muted);
+}
+
+/* ---------- Info panel (right) ---------- */
+
+.track-info {
+  position: absolute;
+  top: 50%;
+  right: 20px;
+  transform: translateY(-50%);
+  width: 280px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+p, dd {
+  font-size: 14.5px;
+  line-height: 1.2;
+}
+
+.track-info dl > div {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  margin-top: 16px;
+  padding-top: 6px;
+  border-top: 1px solid var(--dim);
+}
+
+.track-info dl > div:first-of-type {
+  margin-top: 0;
+}
+
+.track-info dt {
+  grid-column: 1;
+}
+
+/* Small labels: header, info panel, timecode and copyright */
+dt,
+.track-info .time,
+.track-grid .time,
+.footnotes,
+sub,
+nav a,
+nav button,
+nav p {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.track-info dd {
+  grid-column: 2;
+  line-height: 1.25;
+}
+
+/* ---------- Grid view ---------- */
+
+#grid-view {
+  overflow-y: auto;
+  padding: 130px 120px 120px;
+}
+
+.track-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 48px 16px;
+}
+
+.track-grid li {
+  cursor: pointer;
+}
+
+.track-grid button {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  padding: 0;
+  border: 0;
+  background: var(--label-image, none) center / cover var(--label);
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.track-grid li:hover button,
+.track-grid button:focus-visible {
+  transform: scale(1.03);
+}
+
+.track-grid button.is-active {
+  outline: 2px solid var(--fg);
+  outline-offset: 6px;
+}
+
+.track-grid h2 {
+  margin-top: 16px;
+  margin-bottom: 4px;
+}
+
+.track-grid p {
+  color: var(--muted);
+  font-size: 15px;
+  /* Keep the description to one line, ending in … if it is too long. */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.track-grid .time {
+  margin-top: 4px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+/* Fades in while the tile's song is previewing. */
+.track-grid .is-previewing .time {
+  opacity: 0.4;
+}
+
+/* ---------- Bottom bar ---------- */
+
+footer{
+  padding-bottom: 12px;
+}
+
+.controls {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 14px;
+  z-index: 3;
+  pointer-events: none; /* the record behind it can be clicked */
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.view-toggle, .playback {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 25%;
+}
+
+.playback {
+  justify-content: flex-end;
+}
+
+.controls .footnotes {
+  text-align: center;
+  pointer-events: none; /* the record behind it can be clicked */
+  width: 50%;
+  
+}
+
+.icon-btn {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: none;
+  line-height: 0;
+  cursor: pointer;
+}
+
+.icon-btn svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+
+.view-toggle .icon-btn {
+  color: #4a4a4a;
+}
+
+.view-toggle .icon-btn.is-active,
+.view-toggle .icon-btn:hover,
+.view-toggle .icon-btn:focus-visible {
+  color: var(--fg);
+}
+
+.playback .icon-btn {
+  color: var(--fg);
+}
+
+.playback .icon-btn:hover svg,
+.playback .icon-btn:focus-visible svg {
+  opacity: 0.7;
+}
+
+.icon-btn:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 4px;
+}
+
+/* Tooltips, styled like the labels in the info panel. The text is the button's
+   aria-label, so it follows Mute/Unmute and Unpause/Pause by itself. */
+.controls .icon-btn::after {
+  content: attr(aria-label);
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0s ease;
+}
+
+.controls .icon-btn:focus-visible::after {
+  opacity: 1;
+}
+
+/* Not on touch screens, where a tap would leave the tooltip showing. */
+@media (hover: hover) {
+  .controls .icon-btn:hover::after {
+    opacity: 1;
+  }
+}
+
+/* ---------- About drawer ---------- */
+
+.drawer {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: 40vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--bg);
+  border-left: 1px solid var(--dim);
+  color: var(--fg);
+  transform: translateX(100%);
+  /* display and overlay wait for the slide to finish when closing */
+  transition:
+    transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1),
+    display 0.45s allow-discrete,
+    overlay 0.45s allow-discrete;
+}
+
+.drawer[open] {
+  transform: none;
+}
+
+.drawer::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  transition:
+    opacity 0.45s ease,
+    display 0.45s allow-discrete,
+    overlay 0.45s allow-discrete;
+}
+
+.drawer[open]::backdrop {
+  opacity: 1;
+}
+
+/* Where the drawer starts from when it opens */
+@starting-style {
+  .drawer[open] {
+    transform: translateX(100%);
+  }
+
+  .drawer[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+/* The page behind does not scroll while the drawer is open */
+html:has(.drawer[open]) {
+  overflow: hidden;
+}
+
+.drawer-content {
+  padding: 14px 20px 48px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.drawer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.drawer-header h2 {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.drawer p {
+  line-height: 1.35;
+}
+
+.drawer img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.about-section{
+  display: flex;
+  flex-direction: row;
+  padding-top: 6px;
+  border-top: 1px solid var(--dim);
+}
+
+.about-section > :first-child {
+  width:50%;
+}
+
+.about-section > :nth-child(2) {
+  width:50%;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .drawer,
+  .drawer::backdrop {
+    transition: none;
+  }
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 800px) {
+  body {
+    overflow-y: auto;
+  }
+
+  header {
+    position: relative;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 24px 24px 0;
+  }
+
+  /* Stacked here, so the desktop column widths do not apply */
+  header div,
+  header sub,
+  nav {
+    width: auto;
+  }
+
+  h1 {
+    font-size: 40px;
+  }
+
+  main {
+    height: auto;
+    min-height: 100vh;
+    padding-bottom: 110px;
+  }
+
+  .view {
+    position: relative;
+    inset: auto;
+  }
+
+  .turntable {
+    position: relative;
+    inset: auto;
+    padding: 88px 0; /* room for the neighboring records */
+  }
+
+  .record {
+    width: 78vw;
+  }
+
+  .track-list-wrap {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    padding: 32px 24px 0;
+  }
+
+  .track-info {
+    position: relative;
+    top: auto;
+    right: auto;
+    transform: none;
+    width: auto;
+    padding: 40px 24px 0;
+  }
+
+  .drawer {
+    width: min(480px, 100vw); /* 40vw is too narrow to read here */
+  }
+
+  .drawer-content {
+    padding: 24px;
+  }
+
+  #grid-view {
+    position: relative;
+    padding: 32px 24px 120px;
+  }
+
+  .controls {
+    position: fixed;
+    left: 24px;
+    right: 24px;
+  }
+}

@@ -1,0 +1,105 @@
+/* ==========================================================================
+   RECORDS: edit this file to add, remove or reorder records.
+
+   The site builds the left menu, the record, the info panel and the grid view
+   from this list, in this order. To add a record, copy one { ... } block
+   (including the comma after it), paste it where you want it, and edit it.
+
+   name         Shown in the left menu and the grid.
+   audio        Path to the audio file.
+   gridStart    Where the song starts when hovered in the grid view, as
+                minutes:seconds, for example '1:23'. Add hundredths if you need
+                them: '1:23:45'. In the record view songs start from 0:00,
+                unless opened from a hovered tile, which carries on playing.
+   image        Picture in the center of the record. Square works best;
+                it is cropped to a circle on the record and a square in the grid.
+                Any web format (jpg, png, svg, webp).
+   color        Center color, shown behind the image or if there is no image.
+   description  Text at the top of the info panel. Its first line also shows
+                under the name in the grid view, cut off with … if too long.
+   details      The groups under the description. Name them anything you like,
+                and use as many or as few as you want:
+                  one value:       Year: '2026',
+                  several values:  Role: ['Mixer', 'Guitarist'],
+                  name with space: 'Recorded at': 'Home studio',
+
+   Text goes inside `backticks` or 'single quotes'. Use backticks if the text
+   contains an apostrophe.
+   ========================================================================== */
+
+const RECORDS = [
+  {
+    name: `Something’s Gotta Give`,
+    audio: 'audio/Lovesong (2010 Remaster).mp3',
+    gridStart: '0:00',
+    image: 'images/something-gotta-give.jpeg',
+    color: '#3f74c9',
+    description: `Placeholder description for Something’s Gotta Give. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.`,
+    details: {
+      Year: '2026',
+      Role: ['Recording Engineer', 'Guitarist', 'Mixer'],
+      Hardware: ['Guitar', 'Computer'],
+      Software: 'Placeholder software',
+    },
+  },
+
+  {
+    name: `Sand Francisco`,
+    audio: 'audio/Lovesong (2010 Remaster).mp3',
+    gridStart: '0:00',
+    image: 'images/sand-francisco.svg',
+    color: '#d9a441',
+    description: `Placeholder description for Sand Francisco. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.`,
+    details: {
+      Year: '2025',
+      Role: ['Placeholder role', 'Placeholder role'],
+      Hardware: 'Placeholder hardware',
+      Software: 'Placeholder software',
+    },
+  },
+
+  {
+    name: `I Miss Summer`,
+    audio: 'audio/Lovesong (2010 Remaster).mp3',
+    gridStart: '0:00',
+    image: 'images/i-miss-summer.svg',
+    color: '#e2603f',
+    description: `Placeholder description for I Miss Summer. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.`,
+    details: {
+      Year: '2025',
+      Role: 'Placeholder role',
+      Hardware: 'Placeholder hardware',
+      Software: 'Placeholder software',
+    },
+  },
+
+  {
+    name: `Fuss`,
+    audio: 'audio/Lovesong (2010 Remaster).mp3',
+    gridStart: '0:00',
+    image: 'images/fuss.svg',
+    color: '#3f9a6b',
+    description: `Placeholder description for Fuss. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.`,
+    details: {
+      Year: '2024',
+      Hardware: 'Placeholder hardware',
+      Software: 'Placeholder software',
+      'Recorded at': 'Placeholder location',
+    },
+  },
+
+  {
+    name: `Untitled 01`,
+    audio: 'audio/Lovesong (2010 Remaster).mp3',
+    gridStart: '0:00',
+    image: 'images/untitled-01.svg',
+    color: '#8a5cc2',
+    description: `Placeholder description for Untitled 01. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.`,
+    details: {
+      Year: '2023',
+      Role: ['Placeholder role', 'Placeholder role'],
+      Hardware: 'Placeholder hardware',
+      Software: 'Placeholder software',
+    },
+  },
+];

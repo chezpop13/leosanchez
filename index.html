@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leo Sanchez | Portfolio</title>
+  <link rel="icon" type="image/x-icon" href="about/favicon.png">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header>
+    <div>
+      <h1>leo sanchez</h1>
+    </div>
+    <sub>Audio Engineer & Musician</sub>
+    <sub>Philadelphia, PA</sub>
+    <nav>
+      <a href="mailto:hello@example.com">Contact</a>
+      <p>/</p>
+      <button type="button" id="about-btn" aria-haspopup="dialog">About</button>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- Record view -->
+    <section id="record-view" class="view" aria-label="Player">
+
+      <div class="track-list-wrap">
+        <h2 class="sr-only">Tracks</h2>
+        <!-- Filled in by script.js from records.js -->
+        <ol id="track-list" class="track-list"></ol>
+      </div>
+
+      <div class="turntable">
+        <button type="button" class="nudge" id="prev-btn" aria-label="Previous track">
+          <span aria-hidden="true">&#x276C;</span>
+        </button>
+
+        <!-- The current record and its neighbors are built by script.js -->
+        <div class="record" id="record"></div>
+
+        <button type="button" class="nudge" id="next-btn" aria-label="Next track">
+          <span aria-hidden="true">&#x276C;</span>
+        </button>
+      </div>
+
+      <aside class="track-info">
+        <!-- Filled in by script.js from records.js -->
+        <h2 class="sr-only" id="info-name"></h2>
+        <p id="info-time" class="time"></p>
+        <p id="info-description"></p>
+        <dl id="info-details"></dl>
+      </aside>
+
+    </section>
+
+    <!-- Grid view (tiles are built by script.js from records.js) -->
+    <section id="grid-view" class="view" aria-label="Grid" hidden>
+      <h2 class="sr-only">All tracks</h2>
+      <ul id="track-grid" class="track-grid"></ul>
+    </section>
+
+  </main>
+
+  <!-- Bottom bar -->
+  <footer class="controls">
+    <div class="view-toggle">
+      <button type="button" class="icon-btn is-active" id="view-record" aria-label="Player" aria-pressed="true">
+        <svg viewBox="0 0 28 28" aria-hidden="true">
+          <circle cx="14" cy="14" r="14" fill="currentColor"/>
+          <circle cx="14" cy="14" r="2.5" fill="#111"/>
+        </svg>
+      </button>
+      <button type="button" class="icon-btn" id="view-grid" aria-label="Grid" aria-pressed="false">
+        <svg viewBox="0 0 28 28" aria-hidden="true">
+          <rect x="0" y="0" width="13" height="13" rx="1.5" fill="currentColor"/>
+          <rect x="15" y="0" width="13" height="13" rx="1.5" fill="currentColor"/>
+          <rect x="0" y="15" width="13" height="13" rx="1.5" fill="currentColor"/>
+          <rect x="15" y="15" width="13" height="13" rx="1.5" fill="currentColor"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="footnotes">
+      <dt class="copyright">© <span id="copyright-year">2026</span> Leo Sanchez. All rights reserved.</dt>
+      <dt class="updated">Updated 2026</dt>
+    </div>
+
+    <div class="playback">
+      <button type="button" class="icon-btn" id="mute-btn" aria-label="Mute" aria-pressed="false">
+        <svg class="icon-volume" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M3 11h5l8-6v22l-8-6H3z" fill="currentColor"/>
+          <path d="M20 10c2 2 2 10 0 12M23.5 6.5c4 4 4 15 0 19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <svg class="icon-muted" viewBox="0 0 32 32" aria-hidden="true" hidden>
+          <path d="M3 11h5l8-6v22l-8-6H3z" fill="currentColor"/>
+          <path d="M21 11l8 10M29 11l-8 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <button type="button" class="icon-btn" id="play-btn" aria-label="Unpause">
+        <svg class="icon-pause" viewBox="0 0 32 32" aria-hidden="true" hidden>
+          <rect x="7" y="5" width="6" height="22" rx="1" fill="currentColor"/>
+          <rect x="19" y="5" width="6" height="22" rx="1" fill="currentColor"/>
+        </svg>
+        <svg class="icon-play" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M9 5l18 11L9 27z" fill="currentColor"/>
+        </svg>
+      </button>
+    </div>
+  </footer>
+
+  <!-- About drawer -->
+  <dialog class="drawer" id="about" aria-labelledby="about-title">
+    <div class="drawer-content">
+      <div class="drawer-header">
+        <dt id="about-title">About</dt>
+        <button type="button" class="icon-btn" id="about-close" aria-label="Close">
+          <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 4l20 20M24 4L4 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <p><strong>Leo Sanchez</strong> is a recording and mixing engineer based in Philadelphia, PA.
+      <br><br>
+      He is a thoughtful rule-breaker whose music-making process spans the entire life of a song, from ideation to recording to final mixing. He’s always chasing inventive music through a combination of technical expertise, imaginative problem-solving, and lifetime of experience playing music. 
+      <br><br>
+      He’s inspired by Emperor X, early 2000s math rock, natural spaces, and indie game soundtracks.</p>
+      <!-- <img src="images/about-placeholder.svg" alt="Portrait of Leo Sanchez"> -->
+      <span style="display: block; height: 30px;"></span>
+      <div class="about-section">
+        <sub>Software</sub>
+        <p>
+          Ableton Live, Pro Tools, Logic Pro, Max, Pure Data, Wwise, SPEAR, Sibelius
+        </p>
+      </div>
+
+      <div class="about-section">
+        <sub>Hardware</sub>
+        <p>
+          API 2448 Mixing Console, Yamaha CL5 Mixer, Allen and Heath QU-16 Mixer, Allen & Heath SQ-6 Mixer, Moog Modular Synthesizer
+        </p>
+      </div>
+
+      <div class="about-section">
+        <sub>Education</sub>
+        <p>Bachelor of Science, Music Business Entrepreneurship, and Technology
+          <br><br>
+          University of the Arts <br>
+          Temple University
+          <br><br>  
+          May 2027
+        </p>
+      </div>
+
+    </div>
+  </dialog>
+
+  <audio id="player" preload="auto"></audio>
+
+  <script src="records.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
