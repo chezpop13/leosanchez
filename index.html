@@ -3,9 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Leo Sanchez | Portfolio</title>
-  <link rel="icon" type="image/x-icon" href="about/favicon.png">
-
+  <title>Leo Sanchez • Audio Engineer & Musician</title>
+  <link rel="icon" type="image/x-icon" href="utility/favicon.png">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -17,7 +16,7 @@
     <sub>Audio Engineer & Musician</sub>
     <sub>Philadelphia, PA</sub>
     <nav>
-      <a href="mailto:hello@example.com">Contact</a>
+      <a href="mailto:hello@example.com" id="contact-link">Contact</a>
       <p>/</p>
       <button type="button" id="about-btn" aria-haspopup="dialog">About</button>
     </nav>
@@ -157,9 +156,12 @@
     </div>
   </dialog>
 
+  <!-- Shown at the cursor when the Contact link copies the email address -->
+  <div class="copy-tip" id="copy-tip" role="status"></div>
+
   <audio id="player" preload="auto"></audio>
 
-  <script src="records.js"></script>
-  <script src="script.js"></script>
+  <script src="scripts/records.js"></script>
+  <script src="scripts/script.js"></script>
 </body>
 </html>

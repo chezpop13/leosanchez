@@ -708,6 +708,35 @@
 
   audio.addEventListener('ended', () => step(1, true));
 
+  // Contact link: copies the address in its mailto: link and says so at the cursor.
+  // If the browser refuses to copy, it opens the mail app like a normal link.
+  const contactLink = document.getElementById('contact-link');
+  const copyTip = document.getElementById('copy-tip');
+  let copyTipTimer = 0;
+
+  function showCopyTip(text, x, y) {
+    copyTip.textContent = text;
+    const left = clamp(x, 8, Math.max(8, window.innerWidth - copyTip.offsetWidth - 8));
+    copyTip.style.transform = `translate(${left}px, ${y}px)`;
+    copyTip.classList.add('is-visible');
+    clearTimeout(copyTipTimer);
+    copyTipTimer = setTimeout(() => copyTip.classList.remove('is-visible'), 1800);
+  }
+
+  contactLink.addEventListener('click', async (e) => {
+    if (!navigator.clipboard) return;
+    e.preventDefault();
+    // A keyboard press has no cursor position, so the tooltip goes under the link.
+    const box = contactLink.getBoundingClientRect();
+    const [x, y] = e.detail ? [e.clientX, e.clientY + 20] : [box.left, box.bottom + 8];
+    try {
+      await navigator.clipboard.writeText(contactLink.href.replace('mailto:', ''));
+      showCopyTip('Email copied', x, y);
+    } catch {
+      window.location.href = contactLink.href;
+    }
+  });
+
   // About drawer. The browser handles Escape and keeps keyboard focus inside it.
   document.getElementById('about-btn').addEventListener('click', () => aboutDrawer.showModal());
   document.getElementById('about-close').addEventListener('click', () => aboutDrawer.close());
