@@ -34,12 +34,12 @@ const RECORDS = [
     gridStart: '0:00',
     image: 'images/something-gotta-give.jpeg',
     color: '#3f74c9',
-    description: `Placeholder description for Something’s Gotta Give. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.`,
+    description: `Placeholder description for Corkboard. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.`,
     details: {
       Year: '2026',
-      Role: ['Recording Engineer', 'Guitarist', 'Mixer'],
-      Hardware: ['Guitar', 'Computer'],
-      Software: 'Placeholder software',
+      Role: ['Recording Engineer', 'Mix Engineer', 'Songwriter', 'Guitarist' ],
+      Hardware: ['Blackstar HT Club 40', 'Barber Tone Press', 'Boss SD-1', 'EQD Arrows', 'EQD Avalanche Run', 'Beatiful Noise Endless Sleeper']
+      Software: 'Ableton Live',
     },
   },
 
@@ -49,12 +49,12 @@ const RECORDS = [
     gridStart: '0:00',
     image: 'images/Detritus.jpg',
     color: '#d9a441',
-    description: `Placeholder description for Sand Francisco. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.`,
+    description: `Placeholder description for Detritus. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.`,
     details: {
-      Year: '2025',
-      Role: ['Placeholder role', 'Placeholder role'],
-      Hardware: 'Placeholder hardware',
-      Software: 'Placeholder software',
+      Year: '2026',
+      Role: ['Recording Engineer', 'Mix Engineer', 'Songwriter', 'Guitarist' ],
+      Hardware: ['Blackstar HT Club 40', 'Barber Tone Press', 'Boss SD-1', 'EQD Arrows', 'EQD Avalanche Run', 'Beatiful Noise Endless Sleeper']
+      Software: 'Ableton Live',
     },
   },
 
@@ -64,12 +64,12 @@ const RECORDS = [
     gridStart: '0:00',
     image: 'images/i-miss-summer.svg',
     color: '#e2603f',
-    description: `Placeholder description for I Miss Summer. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.`,
+    description: `Placeholder description for Creature Song. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.`,
     details: {
-      Year: '2025',
-      Role: 'Placeholder role',
-      Hardware: 'Placeholder hardware',
-      Software: 'Placeholder software',
+      Year: '2026',
+      Role: ['Recording Engineer', 'Mix Engineer', 'Songwriter', 'Guitarist' ],
+      Hardware: ['Blackstar HT Club 40', 'Barber Tone Press', 'Boss SD-1', 'EQD Arrows', 'EQD Avalanche Run', 'Beatiful Noise Endless Sleeper']
+      Software: 'Ableton Live',
     },
   },
 
@@ -77,13 +77,14 @@ const RECORDS = [
     name: `Introduction`,
     audio: 'audio/LSanchez_SongrwitingProject4_Draft2.wav',
     gridStart: '0:00',
-    image: 'images/fuss.svg',
+    image: 'images/Introduction.jpg',
     color: '#3f9a6b',
-    description: `Placeholder description for Fuss. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.`,
+    description: `Placeholder description for Introduction. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.`,
     details: {
-      Year: '2024',
-      Hardware: 'Placeholder hardware',
-      Software: 'Placeholder software',
+      Year: '2026',
+      Role: ['Recording Engineer', 'Mix Engineer', 'Songwriter', 'Guitarist' ],
+      Hardware: ['Blackstar HT Club 40', 'Barber Tone Press', 'Boss SD-1', 'EQD Arrows', 'EQD Avalanche Run', 'Beatiful Noise Endless Sleeper']
+      Software: 'Ableton Live',
       'Recorded at': 'Placeholder location',
     },
   },
@@ -97,9 +98,9 @@ const RECORDS = [
     description: `Placeholder description for Untitled 01. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.`,
     details: {
       Year: '2023',
-      Role: ['Placeholder role', 'Placeholder role'],
+      Role: ['Recording Engineer', 'Mix Engineer', 'Songwriter', 'Guitarist' ],
       Hardware: 'Placeholder hardware',
-      Software: 'Placeholder software',
+      Software: 'Ableton Live',
     },
   },
 ];
