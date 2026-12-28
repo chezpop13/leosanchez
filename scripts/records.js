@@ -38,7 +38,7 @@ const RECORDS = [
     details: {
       Year: '2026',
       Role: ['Recording Engineer', 'Mix Engineer', 'Songwriter', 'Guitarist' ],
-      Hardware: ['Blackstar HT Club 40', 'Barber Tone Press', 'Boss SD-1', 'EQD Arrows', 'EQD Avalanche Run', 'Beatiful Noise Endless Sleeper']
+      Hardware: ['Blackstar HT Club 40', 'Barber Tone Press', 'Boss SD-1', 'EQD Arrows', 'EQD Avalanche Run', 'Beatiful Noise Endless Sleeper'],
       Software: 'Ableton Live',
     },
   },
@@ -53,7 +53,7 @@ const RECORDS = [
     details: {
       Year: '2026',
       Role: ['Recording Engineer', 'Mix Engineer', 'Songwriter', 'Guitarist' ],
-      Hardware: ['Blackstar HT Club 40', 'Barber Tone Press', 'Boss SD-1', 'EQD Arrows', 'EQD Avalanche Run', 'Beatiful Noise Endless Sleeper']
+      Hardware: ['Blackstar HT Club 40', 'Barber Tone Press', 'Boss SD-1', 'EQD Arrows', 'EQD Avalanche Run', 'Beatiful Noise Endless Sleeper'],
       Software: 'Ableton Live',
     },
   },
@@ -68,7 +68,7 @@ const RECORDS = [
     details: {
       Year: '2026',
       Role: ['Recording Engineer', 'Mix Engineer', 'Songwriter', 'Guitarist' ],
-      Hardware: ['Blackstar HT Club 40', 'Barber Tone Press', 'Boss SD-1', 'EQD Arrows', 'EQD Avalanche Run', 'Beatiful Noise Endless Sleeper']
+      Hardware: ['Blackstar HT Club 40', 'Barber Tone Press', 'Boss SD-1', 'EQD Arrows', 'EQD Avalanche Run', 'Beatiful Noise Endless Sleeper'],
       Software: 'Ableton Live',
     },
   },
@@ -83,7 +83,7 @@ const RECORDS = [
     details: {
       Year: '2026',
       Role: ['Recording Engineer', 'Mix Engineer', 'Songwriter', 'Guitarist' ],
-      Hardware: ['Blackstar HT Club 40', 'Barber Tone Press', 'Boss SD-1', 'EQD Arrows', 'EQD Avalanche Run', 'Beatiful Noise Endless Sleeper']
+      Hardware: ['Blackstar HT Club 40', 'Barber Tone Press', 'Boss SD-1', 'EQD Arrows', 'EQD Avalanche Run', 'Beatiful Noise Endless Sleeper'],
       Software: 'Ableton Live',
       'Recorded at': 'Placeholder location',
     },
