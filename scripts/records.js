@@ -32,7 +32,7 @@ const RECORDS = [
     name: `Corkboard`,
     audio: 'audio/LSanchez_SongwritingProject3_FINAL.wav',
     gridStart: '0:00',
-    image: 'images/something-gotta-give.jpeg',
+    image: 'images/Corkboard.jpg',
     color: '#3f74c9',
     description: `Placeholder description for Corkboard. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.`,
     details: {
