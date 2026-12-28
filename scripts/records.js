@@ -47,7 +47,7 @@ const RECORDS = [
     name: `Detritus`,
     audio: 'audio/songwritingproject1_LSanchez_FinalDraft_.mp3',
     gridStart: '0:00',
-    image: 'images/sand-francisco.svg',
+    image: 'images/Detritus.jpg',
     color: '#d9a441',
     description: `Placeholder description for Sand Francisco. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.`,
     details: {
