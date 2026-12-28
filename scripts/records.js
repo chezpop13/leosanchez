@@ -31,7 +31,7 @@ const RECORDS = [
   {
     name: `Corkboard`,
     audio: 'audio/LSanchez_SongwritingProject3_FINAL.wav',
-    gridStart: '0:00',
+    gridStart: '1:27',
     image: 'images/Corkboard.jpg',
     color: '#3f74c9',
     description: `Placeholder description for Corkboard. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.`,
@@ -46,7 +46,7 @@ const RECORDS = [
   {
     name: `Detritus`,
     audio: 'audio/songwritingproject1_LSanchez_FinalDraft_.mp3',
-    gridStart: '0:00',
+    gridStart: '1:23',
     image: 'images/Detritus.jpg',
     color: '#d9a441',
     description: `Placeholder description for Detritus. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.`,
@@ -61,7 +61,7 @@ const RECORDS = [
   {
     name: `Creature Song`,
     audio: 'audio/SongwritingProject2_LSanchez_FINAL.wav',
-    gridStart: '0:00',
+    gridStart: '2:26',
     image: 'images/i-miss-summer.svg',
     color: '#e2603f',
     description: `Placeholder description for Creature Song. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.`,
@@ -76,7 +76,7 @@ const RECORDS = [
   {
     name: `Introduction`,
     audio: 'audio/LSanchez_SongrwitingProject4_Draft2.wav',
-    gridStart: '0:00',
+    gridStart: '3:02',
     image: 'images/Introduction.jpg',
     color: '#3f9a6b',
     description: `Placeholder description for Introduction. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.`,
