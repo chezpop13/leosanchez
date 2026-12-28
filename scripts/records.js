@@ -44,8 +44,8 @@ const RECORDS = [
   },
 
   {
-    name: `Sand Francisco`,
-    audio: 'audio/LSanchez_SongwritingProject3_FINAL.wav',
+    name: `Detritus`,
+    audio: 'audio/songwritingproject1_LSanchez_FinalDraft_.mp3',
     gridStart: '0:00',
     image: 'images/sand-francisco.svg',
     color: '#d9a441',
@@ -59,8 +59,8 @@ const RECORDS = [
   },
 
   {
-    name: `I Miss Summer`,
-    audio: 'audio/LSanchez_SongwritingProject3_FINAL.wav',
+    name: `Creature Song`,
+    audio: 'audio/SongwritingProject2_LSanchez_FINAL.wav',
     gridStart: '0:00',
     image: 'images/i-miss-summer.svg',
     color: '#e2603f',
@@ -74,8 +74,8 @@ const RECORDS = [
   },
 
   {
-    name: `Fuss`,
-    audio: 'audio/LSanchez_SongwritingProject3_FINAL.wav',
+    name: `Introduction`,
+    audio: 'audio/LSanchez_SongrwitingProject4_Draft2.wav',
     gridStart: '0:00',
     image: 'images/fuss.svg',
     color: '#3f9a6b',
