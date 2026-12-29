@@ -37,9 +37,9 @@ const RECORDS = [
     description: `Placeholder description for Lithograph. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.`,
     details: {
       Year: '2025-2026',
-      Role: ['Recording Engineer', 'Mix Engineer', 'Songwriter', 'Guitarist' ],
-      Hardware: ['Blackstar HT Club 40', 'AEA R88', 'EV RE20', 'Sennheiser MD421', 'AKG 2112', 'Neumann BCM 104', 'Neumann TLM 103'],
-      Software: 'Ableton Live',
+      Role: ['Recording Engineer', 'Mix Engineer', 'Songwriter', 'Guitarist', 'Drummer' ],
+      Hardware: ['Blackstar HT Club 40', 'AEA R88', 'EV RE20', 'Sennheiser MD421', 'AKG 2112', 'Neumann BCM 104', 'Neumann TLM 103', 'U47 Clone'],
+      Software: ['Pro Tools', 'Ableton Live']
     },
   },
 
@@ -67,9 +67,9 @@ const RECORDS = [
     description: `Placeholder description for The Way Forward. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.`,
     details: {
       Year: '2024',
-      Role: ['Recording Engineer', 'Mix Engineer', 'Songwriter', 'Guitarist' ],
-      Hardware: 'Placeholder hardware',
-      Software: 'Ableton Live',
+      Role: ['Recording Engineer', 'Mix Engineer', 'Songwriter', 'Guitarist', 'Drummer'],
+      Hardware: ['Sennheiser MD421', 'Shure SM57', 'Neumann KM 184 Pair', 'Shure Beta 52A', 'AKG C414'],
+      Software: ['Pro Tools', 'Ableton Live']
     },
   },
 
