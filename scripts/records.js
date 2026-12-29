@@ -32,7 +32,7 @@ const RECORDS = [
     name: `Lithograph`,
     audio: 'audio/Lithograph.mp3',
     gridStart: '0:41',
-    image: 'images/Corkboard.jpg',
+    image: 'images/Lithograph.jpg',
     color: '#3f74c9',
     description: `Placeholder description for Lithograph. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.`,
     details: {
