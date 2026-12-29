@@ -29,6 +29,21 @@
 
 const RECORDS = [
   {
+    name: `Lithograph`,
+    audio: 'audio/Lithograph.mp3',
+    gridStart: '0:00',
+    image: 'images/Corkboard.jpg',
+    color: '#3f74c9',
+    description: `Placeholder description for Lithograph. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.`,
+    details: {
+      Year: '2025-2026',
+      Role: ['Recording Engineer', 'Mix Engineer', 'Songwriter', 'Guitarist' ],
+      Hardware: ['Blackstar HT Club 40', 'AEA R88', 'EV RE20', 'Sennheiser MD421', 'AKG 2112', 'Neumann BCM 104', 'Neumann TLM 103'],
+      Software: 'Ableton Live',
+    },
+  },
+
+  {
     name: `Corkboard`,
     audio: 'audio/LSanchez_SongwritingProject3_FINAL.wav',
     gridStart: '1:27',
