@@ -31,7 +31,7 @@ const RECORDS = [
   {
     name: `Lithograph`,
     audio: 'audio/Lithograph.mp3',
-    gridStart: '0:00',
+    gridStart: '0:41',
     image: 'images/Corkboard.jpg',
     color: '#3f74c9',
     description: `Placeholder description for Lithograph. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.`,
@@ -54,6 +54,21 @@ const RECORDS = [
       Year: '2026',
       Role: ['Recording Engineer', 'Mix Engineer', 'Songwriter', 'Guitarist' ],
       Hardware: ['Blackstar HT Club 40', 'Barber Tone Press', 'Boss SD-1', 'EQD Arrows', 'EQD Avalanche Run', 'Beatiful Noise Endless Sleeper'],
+      Software: 'Ableton Live',
+    },
+  },
+
+  {
+    name: `The Way Forward`,
+    audio: 'audio/tappysongMASTER copy.wav',
+    gridStart: '1:09',
+    image: 'images/untitled-01.svg',
+    color: '#8a5cc2',
+    description: `Placeholder description for The Way Forward. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.`,
+    details: {
+      Year: '2023',
+      Role: ['Recording Engineer', 'Mix Engineer', 'Songwriter', 'Guitarist' ],
+      Hardware: 'Placeholder hardware',
       Software: 'Ableton Live',
     },
   },
