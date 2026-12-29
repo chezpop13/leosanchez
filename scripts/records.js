@@ -62,7 +62,7 @@ const RECORDS = [
     name: `The Way Forward`,
     audio: 'audio/tappysongMASTER copy.wav',
     gridStart: '1:08',
-    image: 'images/TheWayForward.jpg',
+    image: 'images/TheWayForward.png',
     color: '#8a5cc2',
     description: `Placeholder description for The Way Forward. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.`,
     details: {
