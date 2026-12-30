@@ -64,7 +64,7 @@ const RECORDS = [
     gridStart: '1:08',
     image: 'images/TheWayForward.png',
     color: '#8a5cc2',
-    description: `Placeholder description for The Way Forward. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.`,
+    description: `Used Bitcrusher on guitars to act as distortion, adding grit and sheen before being amplified. Recorded drums with a spaced pair of small diaphragm condensers and close miking. Used narrow q EQ cuts to remove ringing from the snare drum. Used compressed reverb send to accentuate snare hits, and sent guitars to a similar sounding but uncompressed room reverb.  `,
     details: {
       Year: '2024',
       Role: ['Recording Engineer', 'Mix Engineer', 'Songwriter', 'Guitarist', 'Drummer'],
