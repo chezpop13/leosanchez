@@ -34,7 +34,7 @@ const RECORDS = [
     gridStart: '0:41',
     image: 'images/Lithograph.jpg',
     color: '#3f74c9',
-    description: `Placeholder description for Lithograph. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.`,
+    description: [`Original Song`, 'Recorded drums using Blumlein ribbon overhead mic to capture a realistic picture of the whole kit while smoothing harsh cymbals, in addition to close and room mics for reinforcement and spatial placement respectively. Processed bass using parallel distortion. Vocals were processed using a combination of EQ and emulations of 1176 compressors and EL Distressors before being sent to a room reverb similar to the room captured in the drum recording.'],
     details: {
       Year: '2025-2026',
       Role: ['Recording Engineer', 'Mix Engineer', 'Songwriter', 'Guitarist', 'Drummer' ],
@@ -49,7 +49,7 @@ const RECORDS = [
     gridStart: '1:27',
     image: 'images/Corkboard.jpg',
     color: '#3f74c9',
-    description: `Placeholder description for Corkboard. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.`,
+    description: [`Original song written for a class.`, 'Recorded guitar, bass, and vocals, and Reinforced programmed drums with samples, parallel compressed, and parallel saturated tracks. Used a combination of EQ, compression, and reverb to place each element in a space; Used different kinds of compressors for different tasks, including taming transients and section-to-section leveling. '],
     details: {
       Year: '2026',
       Role: ['Recording Engineer', 'Mix Engineer', 'Songwriter', 'Guitarist' ],
