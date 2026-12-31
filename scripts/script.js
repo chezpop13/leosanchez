@@ -20,6 +20,7 @@
   const turntable = document.querySelector('.turntable');
   const trackList = document.getElementById('track-list');
   const infoName = document.getElementById('info-name');
+  const recordTitle = document.getElementById('record-title'); // small screens only
   const infoTime = document.getElementById('info-time');
   const infoDescription = document.getElementById('info-description');
   const infoDetails = document.getElementById('info-details');
@@ -135,7 +136,21 @@
     li.addEventListener('pointerleave', stopPreview);
     const time = make('p', `${formatTime(0)}/${formatTime(0)}`);
     time.className = 'time';
-    li.append(art, make('h2', item.name), make('p', (item.description || '').trim().split('\n')[0]), time);
+    const title = make('p', item.name);
+    title.className = 'title';
+    const description = make('p', (item.description || '').trim().split('\n')[0]);
+    description.className = 'description';
+    li.append(title, time, description);
+    // These details get a labeled column each. An empty one is left out; its column stays.
+    ['Year', 'Hardware', 'Software'].forEach((group) => {
+      const value = [item.details?.[group] ?? []].flat().join(', ');
+      if (!value) return;
+      const detail = make('dl');
+      detail.className = `detail ${group.toLowerCase()}`;
+      detail.append(make('dt', group), make('dd', value));
+      li.append(detail);
+    });
+    li.append(art);
     grid.append(li);
     return { li, art, time };
   });
@@ -143,6 +158,7 @@
   // ---- Info panel ---------------------------------------------------------
   function showInfo(item) {
     infoName.textContent = item.name;
+    recordTitle.textContent = item.name;
     infoDescription.textContent = item.description || '';
     infoDetails.replaceChildren(...Object.entries(item.details || {}).map(([group, values]) => {
       const row = make('div');
@@ -158,13 +174,15 @@
 
   // ---- Strip of records ---------------------------------------------------
   // The records sit on an endless vertical strip: the current one in the middle, with
-  // the edges of its neighbors showing above and below. Five elements are enough, as
+  // the edges of its neighbors showing above and below. On small screens the strip is
+  // horizontal, with the neighbors to the left and right. Five elements are enough, as
   // each one is reused for the next record once it is out of view.
   const POOL = 5;
+  const smallScreen = window.matchMedia('(max-width: 800px)'); // same as in styles.css
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const mod = (n, m) => ((n % m) + m) % m;
 
-  let strip = 0;            // strip position of the current record (1 = one record down)
+  let strip = 0;            // strip position of the current record (1 = one record along)
   let scroll = 0;           // strip position now in the middle; follows strip smoothly
   let scrollSpeed = 0;      // records per second
   let spacing = 0;          // distance between records, pixels
@@ -189,8 +207,14 @@
   // The neighbors fill just under half of the space beyond the chevrons.
   function measureStrip() {
     if (!record.offsetHeight) return; // hidden
-    const peek = clamp(prevBtn.offsetTop * 0.45, 0, 80);
-    spacing = record.offsetTop + record.offsetHeight - peek;
+    if (smallScreen.matches) {
+      // Less room at the sides, so the neighbors take a larger share of it.
+      const peek = clamp(prevBtn.offsetLeft * 0.6, 0, 80);
+      spacing = record.offsetLeft + record.offsetWidth - peek;
+    } else {
+      const peek = clamp(prevBtn.offsetTop * 0.45, 0, 80);
+      spacing = record.offsetTop + record.offsetHeight - peek;
+    }
   }
   const stripResize = new ResizeObserver(measureStrip);
   stripResize.observe(turntable);
@@ -220,6 +244,7 @@
       }
     }
 
+    const axis = smallScreen.matches ? 'X' : 'Y';
     const first = Math.round(scroll) - Math.floor(POOL / 2);
     for (let position = first; position < first + POOL; position++) {
       const disc = discs[mod(position, POOL)];
@@ -231,7 +256,7 @@
       const title = position === strip ? 'Drag to scratch' : 'Show this record';
       disc.el.classList.toggle('is-current', position === strip);
       if (disc.el.title !== title) disc.el.title = title;
-      disc.el.style.transform = `translateY(${(position - scroll) * spacing}px)`;
+      disc.el.style.transform = `translate${axis}(${(position - scroll) * spacing}px)`;
       disc.platter.style.transform = `rotate(${angle}deg)`;
     }
   }
@@ -240,7 +265,6 @@
   // then moves on by exactly one. The rest of that scroll, including the glide of a
   // trackpad, is ignored, so one scroll never skips past a record.
   const WHEEL_PAUSE = 180;  // a gap this long ends a scroll (milliseconds)
-  const pageScrolls = window.matchMedia('(max-width: 800px)'); // same as in styles.css
   let wheelPull = 0;        // distance scrolled against the grip, pixels
   let wheelTime = 0;        // time of the last wheel event
   let wheelLast = 0;        // its distance
@@ -248,7 +272,7 @@
   let wheelDoneTime = 0;
 
   function scrollStrip(e) {
-    if (e.ctrlKey || pageScrolls.matches) return; // zooming, or the page itself scrolls
+    if (e.ctrlKey || smallScreen.matches) return; // zooming, or the page itself scrolls
     e.preventDefault();
     const delta = e.deltaY * [1, 40, 800][e.deltaMode]; // pixels, lines or pages
     if (!delta) return;
@@ -371,10 +395,11 @@
     if (previewIndex !== null) {
       tiles[previewIndex].time.textContent = `${formatTime(preview.currentTime)}/${formatTime(preview.duration)}`;
     }
-    if (!recordView.hidden) {
-      const position = scratching ? songPos : audio.currentTime;
-      infoTime.textContent = `${formatTime(position)}/${formatTime(audio.duration)}`;
-    }
+    const position = scratching ? songPos : audio.currentTime;
+    const songTime = `${formatTime(position)}/${formatTime(audio.duration)}`;
+    if (!recordView.hidden) infoTime.textContent = songTime;
+    // The current song's tile follows the main song, unless its preview is playing.
+    else if (previewIndex !== currentIndex) tiles[currentIndex].time.textContent = songTime;
   }
 
   function togglePlay() {
@@ -614,16 +639,17 @@
   }
 
   // ---- Scratching (pointer drag on the record) ----------------------------
-  let pressedNeighbor = 0; // -1 = the record above, 1 = the one below
-  let pressedY = 0;
+  let pressedNeighbor = 0; // -1 = the previous record, 1 = the next one
+  let pressedAt = 0;
+  const alongStrip = (e) => (smallScreen.matches ? e.clientX : e.clientY);
 
   record.addEventListener('pointerdown', (e) => {
     if (e.button !== 0 || dragging) return;
     const c = center();
     const radius = record.offsetWidth / 2;
     const outside = Math.hypot(e.clientX - c.x, e.clientY - c.y) > radius;
-    pressedY = e.clientY;
-    pressedNeighbor = outside ? Math.sign(e.clientY - c.y) : 0;
+    pressedAt = alongStrip(e);
+    pressedNeighbor = outside ? Math.sign(pressedAt - (smallScreen.matches ? c.x : c.y)) : 0;
     if (outside || stripMoving()) return;
 
     e.preventDefault();
@@ -679,7 +705,7 @@
   // A click on a neighbor brings it in. The press has to start there and stay
   // put, so dragging it, or letting go of a scratch outside the record, does not count.
   record.addEventListener('click', (e) => {
-    if (pressedNeighbor && Math.abs(e.clientY - pressedY) < 10) step(pressedNeighbor);
+    if (pressedNeighbor && Math.abs(alongStrip(e) - pressedAt) < 10) step(pressedNeighbor);
     pressedNeighbor = 0;
   });
 
@@ -752,8 +778,8 @@
       togglePlay();
     }
     if (!recordView.hidden) {
-      if (e.key === 'ArrowUp') step(-1);
-      if (e.key === 'ArrowDown') step(1);
+      if (e.key === (smallScreen.matches ? 'ArrowLeft' : 'ArrowUp')) step(-1);
+      if (e.key === (smallScreen.matches ? 'ArrowRight' : 'ArrowDown')) step(1);
     }
   });
 

@@ -13,10 +13,9 @@
     <div>
       <h1>leo sanchez</h1>
     </div>
-    <sub>Audio Engineer & Musician</sub>
-    <sub>Philadelphia, PA</sub>
+    <sub>Audio Engineer & Musician<br>Philadelphia, PA</sub>
     <nav>
-      <a href="mailto:hello@example.com" id="contact-link">Contact</a>
+      <a href="mailto:chezpop13@gmail.com" id="contact-link">Contact</a>
       <p>/</p>
       <button type="button" id="about-btn" aria-haspopup="dialog">About</button>
     </nav>
@@ -34,6 +33,9 @@
       </div>
 
       <div class="turntable">
+        <!-- Small screens only. Screen readers get the name from info-name below. -->
+        <p id="record-title" class="record-title" aria-hidden="true"></p>
+
         <button type="button" class="nudge" id="prev-btn" aria-label="Previous track">
           <span aria-hidden="true">&#x276C;</span>
         </button>
@@ -56,8 +58,8 @@
 
     </section>
 
-    <!-- Grid view (tiles are built by script.js from records.js) -->
-    <section id="grid-view" class="view" aria-label="Grid" hidden>
+    <!-- List view (rows are built by script.js from records.js) -->
+    <section id="grid-view" class="view" aria-label="List" hidden>
       <h2 class="sr-only">All tracks</h2>
       <ul id="track-grid" class="track-grid"></ul>
     </section>
@@ -73,12 +75,11 @@
           <circle cx="14" cy="14" r="2.5" fill="#111"/>
         </svg>
       </button>
-      <button type="button" class="icon-btn" id="view-grid" aria-label="Grid" aria-pressed="false">
+      <button type="button" class="icon-btn" id="view-grid" aria-label="List" aria-pressed="false">
         <svg viewBox="0 0 28 28" aria-hidden="true">
-          <rect x="0" y="0" width="13" height="13" rx="1.5" fill="currentColor"/>
-          <rect x="15" y="0" width="13" height="13" rx="1.5" fill="currentColor"/>
-          <rect x="0" y="15" width="13" height="13" rx="1.5" fill="currentColor"/>
-          <rect x="15" y="15" width="13" height="13" rx="1.5" fill="currentColor"/>
+          <rect x="0" y="3" width="28" height="4" rx="1.5" fill="currentColor"/>
+          <rect x="0" y="12" width="28" height="4" rx="1.5" fill="currentColor"/>
+          <rect x="0" y="21" width="28" height="4" rx="1.5" fill="currentColor"/>
         </svg>
       </button>
     </div>
