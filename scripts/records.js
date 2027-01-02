@@ -36,7 +36,7 @@ const RECORDS = [
     gridStart: '0:41',
     image: 'images/Lithograph.jpg',
     color: '#3f74c9',
-    description: `Recorded drums using Blumlein ribbon overhead mic to capture a realistic picture of the whole kit while smoothing harsh cymbals, in addition to close and room mics for reinforcement and spatial placement respectively. Processed bass using parallel distortion. Vocals were processed using a combination of EQ and emulations of 1176 compressors and EL Distressors before being sent to a room reverb similar to the room captured in the drum recording.`,
+    description: `Original song recorded 2025 - 2026 to explore realism in drum recording. Recorded drums using Blumlein ribbon overhead mic to capture a realistic picture of the whole kit while smoothing harsh cymbals. Added close and room mics for reinforcement and spatial placement.`,
     details: {
       Year: '2025-2026',
       Role: ['Recording Engineer', 'Mix Engineer', 'Songwriter', 'Guitarist', 'Drummer' ],
@@ -51,12 +51,12 @@ const RECORDS = [
     gridStart: '0:00',
     image: 'images/IMSCover.jpeg',
     color: '#3f74c9',
-    description: `Song Recorded during summer of 2025 for Terra Flora`,
+    description: `Song Recorded during summer of 2025 for Terra Flora.`,
     details: {
       Year: '2025-2026',
       Role: ['Recording Engineer','Songwriter', 'Guitarist',],
       Hardware: ['Blackstar HT Club 40',],
-      Software: ['Pro Tools', 'Ableton Live']
+      Software: ['Pro Tools']
     },
   },
 
@@ -66,12 +66,12 @@ const RECORDS = [
     gridStart: '0:00',
     image: 'images/IMSCover.jpeg',
     color: '#3f74c9',
-    description: `Song Recorded during summer of 2025 for Terra Flora`,
+    description: `Song Recorded during summer of 2025 for Terra Flora.`,
     details: {
       Year: '2025-2026',
       Role: ['Recording Engineer','Songwriter', 'Guitarist',],
       Hardware: ['Blackstar HT Club 40',],
-      Software: ['Pro Tools', 'Ableton Live']
+      Software: ['Pro Tools']
     },
   },
 
@@ -79,12 +79,12 @@ const RECORDS = [
     name: `Something's Gotta Give`,
     audio: 'audio/REALSGGMASTER.wav',
     gridStart: '0:00',
-    image: 'images/IMSCover.jpeg',
+    image: 'images/SGGCover.png',
     color: '#3f74c9',
-    description: `Song Recorded during summer of 2025 for Terra Flora`,
+    description: `Song Recorded during 2024 for Terra Flora.`,
     details: {
       Year: '2025-2026',
-      Role: ['Recording Engineer','Songwriter', 'Guitarist',],
+      Role: ['Recording Engineer', 'Mix Engineer', 'Songwriter', 'Guitarist',],
       Hardware: ['Blackstar HT Club 40',],
       Software: ['Pro Tools', 'Ableton Live']
     },
@@ -96,7 +96,7 @@ const RECORDS = [
     gridStart: '1:27',
     image: 'images/Corkboard.jpg',
     color: '#3f74c9',
-    description: `Recorded guitar, bass, and vocals, and Reinforced programmed drums with samples, parallel compressed, and parallel saturated tracks. Used a combination of EQ, compression, and reverb to place each element in a space; Used different kinds of compressors for different tasks, including taming transients and section-to-section leveling.`,
+    description: `Original song recorded 2026.`,
     details: {
       Year: '2026',
       Role: ['Recording Engineer', 'Mix Engineer', 'Songwriter', 'Guitarist' ],
@@ -111,7 +111,7 @@ const RECORDS = [
     gridStart: '1:08',
     image: 'images/TheWayForward.png',
     color: '#8a5cc2',
-    description: `Used Bitcrusher on guitars to act as distortion, adding grit and sheen before being amplified. Recorded drums with a spaced pair of small diaphragm condensers and close miking. Used narrow q EQ cuts to remove ringing from the snare drum. Used compressed reverb send to accentuate snare hits, and sent guitars to a similar sounding but uncompressed room reverb.  `,
+    description: `Original song recorded 2023-2024 to explore drum processing. Recorded drums with a spaced pair of small diaphragm condensers and close miking. Used narrow q EQ cuts to remove ringing from the snare drum. Used compressed reverb send to accentuate snare hits.`,
     details: {
       Year: '2024',
       Role: ['Recording Engineer', 'Mix Engineer', 'Songwriter', 'Guitarist', 'Drummer'],
@@ -126,7 +126,7 @@ const RECORDS = [
     gridStart: '1:23',
     image: 'images/Detritus.jpg',
     color: '#d9a441',
-    description: `Placeholder description for Detritus. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.`,
+    description: `Original song recorded 2026 to explore vocal recording and processing.`,
     details: {
       Year: '2026',
       Role: ['Recording Engineer', 'Mix Engineer', 'Songwriter', 'Guitarist' ],
@@ -141,7 +141,7 @@ const RECORDS = [
     gridStart: '2:26',
     image: 'images/i-miss-summer.svg',
     color: '#e2603f',
-    description: `Placeholder description for Creature Song. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.`,
+    description: `Original Song Recorded 2026 to explore guitar processing.`,
     details: {
       Year: '2026',
       Role: ['Recording Engineer', 'Mix Engineer', 'Songwriter', 'Guitarist' ],
@@ -156,7 +156,7 @@ const RECORDS = [
     gridStart: '3:02',
     image: 'images/Introduction.jpg',
     color: '#3f9a6b',
-    description: `Placeholder description for Introduction. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.`,
+    description: `Original Song Recorded 2026 to explore instrumental arrangements.`,
     details: {
       Year: '2026',
       Role: ['Recording Engineer', 'Mix Engineer', 'Songwriter', 'Guitarist' ],
