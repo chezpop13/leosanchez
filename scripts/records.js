@@ -139,7 +139,7 @@ const RECORDS = [
     name: `Creature Song`,
     audio: 'audio/SongwritingProject2_LSanchez_FINAL.wav',
     gridStart: '2:26',
-    image: 'images/i-miss-summer.svg',
+    image: 'images/Creature.jpg',
     color: '#e2603f',
     description: `Original Song Recorded 2026 to explore guitar processing.`,
     details: {
