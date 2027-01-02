@@ -55,7 +55,7 @@ const RECORDS = [
     details: {
       Year: '2025-2026',
       Role: ['Recording Engineer','Songwriter', 'Guitarist',],
-      Hardware: ['Blackstar HT Club 40',],
+      Hardware: ['Shure Beta52a', 'Yamaha Subkick', 'Shure SM57', 'Sennheiser MD421', 'AKG 4022'],
       Software: ['Pro Tools']
     },
   },
@@ -70,7 +70,7 @@ const RECORDS = [
     details: {
       Year: '2025-2026',
       Role: ['Recording Engineer','Songwriter', 'Guitarist',],
-      Hardware: ['Blackstar HT Club 40',],
+      Hardware: ['Shure Beta52a', 'Yamaha Subkick', 'Shure SM57', 'Sennheiser MD421', 'AKG 4022'],
       Software: ['Pro Tools']
     },
   },
@@ -85,7 +85,7 @@ const RECORDS = [
     details: {
       Year: '2025-2026',
       Role: ['Recording Engineer', 'Mix Engineer', 'Songwriter', 'Guitarist',],
-      Hardware: ['Blackstar HT Club 40',],
+      Hardware: ['Shure Beta 52a,', 'Shure SM57', 'UA SD-1', 'UA SP-1', 'UA SD-3', 'Shure SM7B'],
       Software: ['Pro Tools', 'Ableton Live']
     },
   },
@@ -162,7 +162,6 @@ const RECORDS = [
       Role: ['Recording Engineer', 'Mix Engineer', 'Songwriter', 'Guitarist' ],
       Hardware: ['Blackstar HT Club 40', 'Barber Tone Press', 'Boss SD-1', 'EQD Arrows', 'EQD Avalanche Run', 'Beatiful Noise Endless Sleeper'],
       Software: 'Ableton Live',
-      'Recorded at': 'Placeholder location',
     },
   },
 
