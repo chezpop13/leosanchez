@@ -46,6 +46,36 @@ const RECORDS = [
   },
 
   {
+    name: `I Miss Summer`,
+    audio: 'audio/IMS.mp3',
+    gridStart: '0:00',
+    image: 'images/IMSCover.jpeg',
+    color: '#3f74c9',
+    description: `Song Recorded during summer of 2025 for Terra Flora`,
+    details: {
+      Year: '2025-2026',
+      Role: ['Recording Engineer','Songwriter', 'Guitarist',],
+      Hardware: ['Blackstar HT Club 40',],
+      Software: ['Pro Tools', 'Ableton Live']
+    },
+  },
+
+  {
+    name: `Fuss`,
+    audio: 'audio/Fuss.mp3',
+    gridStart: '0:00',
+    image: 'images/IMSCover.jpeg',
+    color: '#3f74c9',
+    description: `Song Recorded during summer of 2025 for Terra Flora`,
+    details: {
+      Year: '2025-2026',
+      Role: ['Recording Engineer','Songwriter', 'Guitarist',],
+      Hardware: ['Blackstar HT Club 40',],
+      Software: ['Pro Tools', 'Ableton Live']
+    },
+  },
+
+  {
     name: `Corkboard`,
     audio: 'audio/LSanchez_SongwritingProject3_FINAL.wav',
     gridStart: '1:27',
