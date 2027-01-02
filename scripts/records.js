@@ -47,7 +47,7 @@ const RECORDS = [
 
   {
     name: `I Miss Summer`,
-    audio: 'audio/IMS.mp3',
+    audio: 'audio/IMISSSUMMERMASTER.wav',
     gridStart: '0:00',
     image: 'images/IMSCover.jpeg',
     color: '#3f74c9',
@@ -62,7 +62,22 @@ const RECORDS = [
 
   {
     name: `Fuss`,
-    audio: 'audio/Fuss.mp3',
+    audio: 'audio/FUSSMASTER.wav',
+    gridStart: '0:00',
+    image: 'images/IMSCover.jpeg',
+    color: '#3f74c9',
+    description: `Song Recorded during summer of 2025 for Terra Flora`,
+    details: {
+      Year: '2025-2026',
+      Role: ['Recording Engineer','Songwriter', 'Guitarist',],
+      Hardware: ['Blackstar HT Club 40',],
+      Software: ['Pro Tools', 'Ableton Live']
+    },
+  },
+
+  {
+    name: `Something's Gotta Give`,
+    audio: 'audio/REALSGGMASTER.wav',
     gridStart: '0:00',
     image: 'images/IMSCover.jpeg',
     color: '#3f74c9',
@@ -151,18 +166,4 @@ const RECORDS = [
     },
   },
 
-  {
-    name: `Untitled 01`,
-    audio: 'audio/LSanchez_SongwritingProject3_FINAL.wav',
-    gridStart: '0:00',
-    image: 'images/untitled-01.svg',
-    color: '#8a5cc2',
-    description: `Placeholder description for Untitled 01. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.`,
-    details: {
-      Year: '2023',
-      Role: ['Recording Engineer', 'Mix Engineer', 'Songwriter', 'Guitarist' ],
-      Hardware: 'Placeholder hardware',
-      Software: 'Ableton Live',
-    },
-  },
 ];
