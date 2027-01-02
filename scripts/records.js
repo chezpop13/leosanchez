@@ -83,7 +83,7 @@ const RECORDS = [
     color: '#3f74c9',
     description: `Song Recorded during 2024 for Terra Flora.`,
     details: {
-      Year: '2025-2026',
+      Year: '2024-2025',
       Role: ['Recording Engineer', 'Mix Engineer', 'Songwriter', 'Guitarist',],
       Hardware: ['Shure Beta 52a,', 'Shure SM57', 'UA SD-1', 'UA SP-1', 'UA SD-3', 'Shure SM7B'],
       Software: ['Pro Tools', 'Ableton Live']
