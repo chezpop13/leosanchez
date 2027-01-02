@@ -140,7 +140,7 @@ header {
 }
 
 header div, nav{
-  width: 25%;
+  width: 33%;
 }
 
 
@@ -152,7 +152,7 @@ nav{
 
 header sub{
   text-align: center;
-  width: 25%;
+  width: 33%;
 }
 
 header > *,
@@ -277,6 +277,11 @@ main {
   pointer-events: none; /* let the side panels stay clickable */
 }
 
+/* The song's name above the record, on small screens only */
+.record-title {
+  display: none;
+}
+
 .nudge {
   position: relative;
   z-index: 1; /* stay above the sliding records */
@@ -313,7 +318,9 @@ main {
 .record {
   pointer-events: auto;
   position: relative;
-  width: min(58vh, 62vw);
+  /* Scales with the window's height, or with the space between the side panels
+     (21.5vw wide, 20px from the edge) and a 24px gap when that is smaller. */
+  width: min(58vh, 57vw - 88px);
   aspect-ratio: 1 / 1;
   border-radius: 50%;
   cursor: grab;
@@ -397,15 +404,19 @@ main {
   top: 50%;
   right: 20px;
   transform: translateY(-50%);
-  width: 280px;
+  width: 21.5vw;
   z-index: 2;
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
 
-p, dd {
+p {
   font-size: 14.5px;
+  line-height: 1.2;
+}
+dd{
+  font-size:11px;
   line-height: 1.2;
 }
 
@@ -447,54 +458,123 @@ nav p {
 /* ---------- Grid view ---------- */
 
 #grid-view {
+  display: flex;
   overflow-y: auto;
-  padding: 130px 120px 120px;
+  padding: 10vh 20px; /* the rules line up with the header and bottom bar */
 }
 
+/* A list of rows: image, title (timer below it), description, year, hardware, software. */
 .track-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 48px 16px;
+  width: 100%;
+  margin: auto 0; /* centered vertically, but still scrolls from the top if too tall */
+  border-bottom: 1px solid var(--dim);
 }
 
 .track-grid li {
+  display: grid;
+  /* Matches the header's 20% columns (less the gap): the name starts under
+     "Audio Engineer & Musician" and the description under "Philadelphia, PA". */
+  grid-template-columns: repeat(3, calc(20% - 24px)) repeat(3, minmax(0, 1fr));
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "image title description year hardware software"
+    "image time  description year hardware software";
+  align-items: start;
+  column-gap: 24px;
+  padding: 8px 0; /* insets the content from the ends of the rules */
+  border-top: 1px solid var(--dim);
   cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.track-grid .title { grid-area: title; }
+.track-grid .time { grid-area: time; }
+.track-grid .description { grid-area: description; }
+.track-grid .year { grid-area: year; }
+.track-grid .hardware { grid-area: hardware; }
+.track-grid .software { grid-area: software; }
+.track-grid button { grid-area: image; }
+
+/* The whole row lights up, from one end of the rules to the other. */
+.track-grid li:hover,
+.track-grid li:has(button:focus-visible) {
+  background-color: rgba(255, 255, 255, 0.08);
 }
 
 .track-grid button {
   position: relative;
   display: block;
-  width: 100%;
+  width: min(180px, 12.5vw); /* full size at 1440px wide, then shrinks with the window */
+  max-width: 100%; /* stays inside its column in narrower windows */
   aspect-ratio: 1 / 1;
   padding: 0;
   border: 0;
   background: var(--label-image, none) center / cover var(--label);
   cursor: pointer;
-  transition: transform 0.2s ease;
 }
 
-.track-grid li:hover button,
 .track-grid button:focus-visible {
-  transform: scale(1.03);
+  outline: 1px solid var(--fg);
 }
 
 .track-grid button.is-active {
-  outline: 2px solid var(--fg);
-  outline-offset: 6px;
+  outline: 1px solid var(--muted);
 }
 
-.track-grid h2 {
-  margin-top: 16px;
-  margin-bottom: 4px;
+.track-grid .title {
+  color: var(--fg);
+  white-space: normal;
 }
 
 .track-grid p {
   color: var(--muted);
-  font-size: 15px;
-  /* Keep the description to one line, ending in … if it is too long. */
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  height: fit-content;
+}
+
+/* Up to three lines (four for the smaller details), ending in … if there is more. */
+.track-grid .description,
+.track-grid dd {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  white-space: normal;
+}
+
+.track-grid .detail {
+  margin: 0;
+  min-width: 0;
+}
+
+.track-grid dt {
+  line-height: 17.4px; /* lines up with the description's first line */
+}
+
+.track-grid dd {
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+  color: var(--muted);
+  line-height: 1.25;
+}
+
+/* Hovering a row opens the description to its full height. Browsers that cannot
+   animate to a height set by the content open it without the animation. */
+.track-grid .description {
+  padding-right: 20px;
+  interpolate-size: allow-keywords;
+  max-height: 3lh;
+  transition:
+    max-height 0.3s ease,
+    -webkit-line-clamp 0s 0.3s allow-discrete; /* the … returns once it has closed */
+}
+
+.track-grid li:hover .description,
+.track-grid li:has(button:focus-visible) .description {
+  -webkit-line-clamp: none;
+  max-height: max-content;
+  transition-delay: 0s;
 }
 
 .track-grid .time {
@@ -503,7 +583,8 @@ nav p {
   transition: opacity 0.3s ease;
 }
 
-/* Fades in while the tile's song is previewing. */
+/* Shown on the current song's row, and fades in while a row's song is previewing. */
+.track-grid li:has(.is-active) .time,
 .track-grid .is-previewing .time {
   opacity: 0.4;
 }
@@ -541,7 +622,7 @@ footer{
   text-align: center;
   pointer-events: none; /* the record behind it can be clicked */
   width: 50%;
-  
+  color: var(--muted);
 }
 
 .icon-btn {
@@ -747,14 +828,15 @@ html:has(.drawer[open]) {
 
 @media (prefers-reduced-motion: reduce) {
   .drawer,
-  .drawer::backdrop {
+  .drawer::backdrop,
+  .track-grid .description {
     transition: none;
   }
 }
 
 /* ---------- Small screens ---------- */
 
-@media (max-width: 800px) {
+@media (max-width: 750px) {
   body {
     overflow-y: auto;
   }
@@ -762,8 +844,9 @@ html:has(.drawer[open]) {
   header {
     position: relative;
     flex-direction: column;
-    align-items: flex-start;
-    gap: 16px;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
     padding: 24px 24px 0;
   }
 
@@ -774,8 +857,21 @@ html:has(.drawer[open]) {
     width: auto;
   }
 
+  /* Fills the width between the header's side padding (cqw = 1% of that width).
+     The size suits the words "leo sanchez" in this font: if the name, weight or
+     letter spacing changes, adjust the 17.15. */
+  header {
+    container-type: inline-size;
+  }
+
+  header div {
+    width: 100%;
+  }
+
   h1 {
-    font-size: 40px;
+    font-size: 17.15cqw;
+    margin-left: -0.046em; /* the blank edge of the first letter */
+    white-space: nowrap;
   }
 
   main {
@@ -792,19 +888,45 @@ html:has(.drawer[open]) {
   .turntable {
     position: relative;
     inset: auto;
-    padding: 88px 0; /* room for the neighboring records */
+    flex-direction: row; /* the records slide sideways here */
+    gap: 4px;
+    padding: 80px 0 24px;
+  }
+
+  /* Sits in the turntable's top padding, 20px above the record */
+  .record-title {
+    display: block;
+    position: absolute;
+    top: 43px;
+    left: 24px;
+    right: 24px;
+    text-align: center;
   }
 
   .record {
-    width: 78vw;
+    flex-shrink: 0;
+    width: 62vw; /* leaves room for the chevrons and neighbors at the sides */
+  }
+
+  .nudge {
+    padding: 12px 4px;
+  }
+
+  /* Pointing left and right */
+  .nudge span {
+    width: 20px;
+    height: 48px;
+    font-size: 48px;
+    line-height: 48px;
+    transform: none;
+  }
+
+  #next-btn span {
+    transform: rotate(180deg);
   }
 
   .track-list-wrap {
-    position: relative;
-    top: auto;
-    left: auto;
-    transform: none;
-    padding: 32px 24px 0;
+    display: none; /* the list is in the grid view instead */
   }
 
   .track-info {
@@ -817,11 +939,16 @@ html:has(.drawer[open]) {
   }
 
   .drawer {
-    width: min(480px, 100vw); /* 40vw is too narrow to read here */
+    width: 100%;
+    border: none;
   }
 
   .drawer-content {
     padding: 24px;
+  }
+
+  .track-info dl > div{
+    grid-template-columns: 0.75fr 1fr;
   }
 
   #grid-view {
@@ -829,9 +956,47 @@ html:has(.drawer[open]) {
     padding: 32px 24px 120px;
   }
 
+  /* Not enough width for all the columns: the image goes on top of the text */
+  .track-grid li {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: none;
+    grid-template-areas:
+      "image       image       image"
+      "title       title       time"
+      "description description description"
+      "year        hardware    software";
+    column-gap: 12px;
+    row-gap: 12px;
+    padding: 12px 0 24px;
+  }
+
+  .track-grid .time {
+    margin-top: 0;
+    align-self: center;
+    text-align: right;
+  }
+
+  /* There is no hover to open the text here, so all of it shows */
+  .track-grid .description,
+  .track-grid dd {
+    display: block;
+    max-height: none;
+  }
+
+  .track-grid .description {
+    padding-right: 0;
+  }
+
+  .track-grid button {
+    width: 100%;
+  }
+
   .controls {
     position: fixed;
     left: 24px;
     right: 24px;
+    bottom: 0;
+    padding: 12px 0;
+    background-color: var(--bg);
   }
 }

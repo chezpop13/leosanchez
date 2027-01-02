@@ -16,12 +16,14 @@
                 Any web format (jpg, png, svg, webp).
    color        Center color, shown behind the image or if there is no image.
    description  Text at the top of the info panel. Its first line also shows
-                under the name in the grid view, cut off with … if too long.
+                next to the name in the list view, cut off with … if too long.
    details      The groups under the description. Name them anything you like,
                 and use as many or as few as you want:
                   one value:       Year: '2026',
                   several values:  Role: ['Mixer', 'Guitarist'],
                   name with space: 'Recorded at': 'Home studio',
+                The list view shows Year, Hardware and Software, so keep
+                those names as they are.
 
    Text goes inside `backticks` or 'single quotes'. Use backticks if the text
    contains an apostrophe.
